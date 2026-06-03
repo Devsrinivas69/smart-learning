@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="DWDM — Data Warehousing & Data Mining Exam Dashboard. 6th Sem BCA NEP 2021. All 5 units with 2-mark, 4-mark, and 10-mark Q&A, exam-focused highlights, and technical diagrams." />
+  <title>DWDM — Data Warehouse & Data Mining | Exam Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ───────────── RESET & ROOT ───────────── */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    :root {
+      --bg-primary: #080e1c;
+      --bg-secondary: #0d1526;
+      --bg-card: #111e33;
+      --bg-card-hover: #162240;
+      --bg-sidebar: #090f1e;
+      --accent-blue: #3b82f6;
+      --accent-cyan: #06b6d4;
+      --accent-purple: #8b5cf6;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --accent-emerald: #10b981;
+      --accent-teal: #14b8a6;
+      --accent-indigo: #6366f1;
+      --text-primary: #f0f4ff;
+      --text-secondary: #94a3b8;
+      --text-muted: #4d617a;
+      --border: #1a2842;
+      --border-glow: rgba(59, 130, 246, .2);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --radius-xs: 6px;
+      --shadow: 0 8px 32px rgba(0, 0, 0, .5);
+      --glass-bg: rgba(17, 30, 51, .7);
+      --glass-border: rgba(59, 130, 246, .12);
+      --transition: all .25s cubic-bezier(.4, 0, .2, 1);
+      --font-main: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px }
+    body {
+      font-family: var(--font-main);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      overflow-x: hidden;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59,130,246,.08), transparent),
+        radial-gradient(ellipse 60% 40% at 80% 100%, rgba(139,92,246,.05), transparent);
+    }
+
+    /* ───────────── SCROLLBAR ───────────── */
+    ::-webkit-scrollbar { width: 5px }
+    ::-webkit-scrollbar-track { background: var(--bg-primary) }
+    ::-webkit-scrollbar-thumb { background: var(--accent-blue); border-radius: 99px }
+
+    /* ───────────── LAYOUT ───────────── */
+    .app { display: flex; min-height: 100vh }
+
+    /* ─── SIDEBAR ─── */
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: 288px;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+      transition: transform .35s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    .sidebar-header {
+      padding: 24px 20px 18px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(59,130,246,.06), rgba(139,92,246,.04));
+    }
+
+    .sidebar-header .logo { display: flex; align-items: center; gap: 12px }
+
+    .logo-icon {
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      display: grid; place-items: center;
+      font-size: .82rem; font-weight: 900; color: #fff; letter-spacing: -.01em;
+      flex-shrink: 0;
+      box-shadow: 0 0 20px rgba(59,130,246,.35);
+    }
+
+    .sidebar-header h2 { font-size: .95rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2 }
+    .sidebar-header p { font-size: .68rem; color: var(--text-muted); margin-top: 3px; text-transform: uppercase; letter-spacing: .1em; font-weight: 600 }
+
+    .sidebar-nav { flex: 1; overflow-y: auto; padding: 14px 10px }
+
+    .nav-label {
+      font-size: .6rem; text-transform: uppercase; letter-spacing: .12em;
+      color: var(--text-muted); padding: 10px 12px 6px; font-weight: 700
+    }
+
+    .nav-item {
+      display: flex; align-items: center; gap: 11px;
+      padding: 11px 14px; border-radius: var(--radius-sm);
+      cursor: pointer; transition: var(--transition);
+      font-size: .82rem; font-weight: 500; color: var(--text-secondary);
+      margin-bottom: 3px; position: relative;
+    }
+    .nav-item:hover { background: rgba(59,130,246,.08); color: var(--text-primary) }
+    .nav-item.active { background: rgba(59,130,246,.14); color: var(--accent-blue); font-weight: 600 }
+    .nav-item.active::before {
+      content: ''; position: absolute; left: 0; top: 7px; bottom: 7px;
+      width: 3px; background: var(--accent-blue); border-radius: 99px;
+    }
+
+    .unit-num {
+      width: 28px; height: 28px; border-radius: 8px;
+      font-size: .68rem; font-weight: 800;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .nav-item[data-unit="1"] .unit-num { background: rgba(59,130,246,.15); color: var(--accent-blue) }
+    .nav-item[data-unit="2"] .unit-num { background: rgba(139,92,246,.15); color: var(--accent-purple) }
+    .nav-item[data-unit="3"] .unit-num { background: rgba(20,184,166,.15); color: var(--accent-teal) }
+    .nav-item[data-unit="4"] .unit-num { background: rgba(245,158,11,.15); color: var(--accent-amber) }
+    .nav-item[data-unit="5"] .unit-num { background: rgba(244,63,94,.15); color: var(--accent-rose) }
+
+    .sidebar-footer {
+      padding: 14px 20px; border-top: 1px solid var(--border);
+      font-size: .68rem; color: var(--text-muted); text-align: center;
+    }
+
+    /* ─── MAIN ─── */
+    .main { margin-left: 288px; flex: 1; min-width: 0 }
+
+    /* ─── TOPBAR ─── */
+    .topbar {
+      position: sticky; top: 0; z-index: 90;
+      background: rgba(8, 14, 28, .88);
+      backdrop-filter: blur(20px) saturate(1.4);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 13px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .topbar-title { font-size: .92rem; font-weight: 600; display: flex; align-items: center; gap: 10px }
+    .topbar-title .breadcrumb { color: var(--text-muted); font-weight: 400 }
+
+    .hamburger {
+      display: none; background: none; border: none;
+      color: var(--text-primary); font-size: 1.4rem; cursor: pointer; padding: 4px
+    }
+
+    .topbar-actions { display: flex; align-items: center; gap: 12px }
+
+    .search-box {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 7px 14px;
+      color: var(--text-primary); font-size: .82rem; width: 230px;
+      font-family: var(--font-main); transition: var(--transition);
+    }
+    .search-box:focus { outline: none; border-color: var(--accent-blue); box-shadow: 0 0 0 3px rgba(59,130,246,.12) }
+    .search-box::placeholder { color: var(--text-muted) }
+
+    .progress-pill {
+      background: rgba(16,185,129,.1); color: var(--accent-emerald);
+      padding: 5px 14px; border-radius: 99px; font-size: .72rem; font-weight: 700;
+      border: 1px solid rgba(16,185,129,.2);
+    }
+
+    /* ─── CONTENT ─── */
+    .content { padding: 32px; max-width: 1150px; margin: 0 auto }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: linear-gradient(135deg, rgba(59,130,246,.1), rgba(139,92,246,.07));
+      border: 1px solid rgba(59,130,246,.2);
+      border-radius: var(--radius);
+      padding: 40px 38px;
+      margin-bottom: 36px;
+      position: relative; overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+    .hero::before {
+      content: ''; position: absolute; top: -80%; right: -5%;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(59,130,246,.12), transparent 65%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: ''; position: absolute; bottom: -60%; left: 10%;
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, rgba(139,92,246,.08), transparent 65%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(59,130,246,.12); border: 1px solid rgba(59,130,246,.25);
+      color: var(--accent-blue); padding: 4px 12px; border-radius: 99px;
+      font-size: .7rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+      margin-bottom: 14px; position: relative;
+    }
+    .hero h1 {
+      font-size: 2rem; font-weight: 900; letter-spacing: -.04em;
+      margin-bottom: 10px; position: relative;
+      background: linear-gradient(135deg, #f0f4ff, #94a3b8);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero h1 span { -webkit-text-fill-color: var(--accent-blue) }
+    .hero p { color: var(--text-secondary); font-size: .9rem; line-height: 1.65; max-width: 740px; position: relative }
+
+    .stats-row { display: flex; gap: 16px; margin-top: 22px; flex-wrap: wrap; position: relative }
+    .stat {
+      background: rgba(255,255,255,.04); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 12px 20px;
+      backdrop-filter: blur(4px);
+    }
+    .stat .val { font-size: 1.4rem; font-weight: 900; color: var(--accent-blue) }
+    .stat .lbl { font-size: .64rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; margin-top: 2px }
+
+    /* ─── UNIT SECTION ─── */
+    .unit-section { display: none; animation: fadeUp .4s ease }
+    .unit-section.active { display: block }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px) }
+      to { opacity: 1; transform: translateY(0) }
+    }
+
+    .unit-header {
+      display: flex; align-items: center; gap: 18px;
+      margin-bottom: 28px; padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .unit-badge {
+      width: 56px; height: 56px; border-radius: var(--radius);
+      display: grid; place-items: center;
+      font-size: 1rem; font-weight: 900; color: #fff; flex-shrink: 0;
+      box-shadow: 0 0 24px rgba(0,0,0,.4);
+    }
+    .unit-1 .unit-badge { background: linear-gradient(135deg, #3b82f6, #1d4ed8); box-shadow: 0 0 20px rgba(59,130,246,.3) }
+    .unit-2 .unit-badge { background: linear-gradient(135deg, #8b5cf6, #6d28d9); box-shadow: 0 0 20px rgba(139,92,246,.3) }
+    .unit-3 .unit-badge { background: linear-gradient(135deg, #14b8a6, #0d9488); box-shadow: 0 0 20px rgba(20,184,166,.3) }
+    .unit-4 .unit-badge { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 0 20px rgba(245,158,11,.3) }
+    .unit-5 .unit-badge { background: linear-gradient(135deg, #f43f5e, #be123c); box-shadow: 0 0 20px rgba(244,63,94,.3) }
+
+    .unit-header h2 { font-size: 1.3rem; font-weight: 800; letter-spacing: -.025em }
+    .unit-header .subtitle { color: var(--text-secondary); font-size: .82rem; margin-top: 3px }
+
+    /* TOPICS GRID */
+    .topics-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px; margin-bottom: 30px;
+    }
+    .topic-chip {
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm); padding: 12px 14px;
+      font-size: .78rem; font-weight: 500; transition: var(--transition);
+      cursor: default; display: flex; align-items: center; gap: 9px;
+      backdrop-filter: blur(8px);
+    }
+    .topic-chip:hover { border-color: var(--accent-blue); background: rgba(59,130,246,.08); transform: translateY(-1px) }
+    .topic-chip .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0 }
+
+    /* ─── SECTION DIVIDER ─── */
+    .section-divider {
+      font-size: .7rem; text-transform: uppercase; letter-spacing: .1em;
+      color: var(--text-muted); font-weight: 700;
+      margin: 32px 0 16px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .section-divider::after { content: ''; flex: 1; height: 1px; background: var(--border) }
+    .section-divider .mark-label {
+      background: var(--bg-card); padding: 2px 10px; border-radius: 99px;
+      border: 1px solid var(--border);
+    }
+
+    /* ─── QUESTION CARD (GLASSMORPHISM) ─── */
+    .question-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      overflow: hidden;
+      transition: var(--transition);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .question-card:hover {
+      border-color: rgba(59,130,246,.3);
+      box-shadow: 0 0 0 1px rgba(59,130,246,.08), var(--shadow);
+      transform: translateY(-1px);
+    }
+
+    .q-header {
+      padding: 18px 22px;
+      display: flex; align-items: flex-start; gap: 12px;
+      cursor: pointer; user-select: none;
+    }
+    .q-header:hover { background: rgba(255,255,255,.02) }
+
+    .mark-badge {
+      padding: 4px 12px; border-radius: 99px;
+      font-size: .68rem; font-weight: 800; flex-shrink: 0;
+      letter-spacing: .04em; white-space: nowrap; text-transform: uppercase;
+    }
+    .mark-badge.mark-2 { background: rgba(16,185,129,.12); color: #34d399; border: 1px solid rgba(16,185,129,.2) }
+    .mark-badge.mark-4 { background: rgba(6,182,212,.12); color: #22d3ee; border: 1px solid rgba(6,182,212,.2) }
+    .mark-badge.mark-10 { background: rgba(245,158,11,.12); color: #fbbf24; border: 1px solid rgba(245,158,11,.2) }
+
+    /* EXAM BADGES */
+    .exam-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; flex-shrink: 0; align-items: center }
+
+    .badge-pyq {
+      padding: 3px 9px; border-radius: 99px; font-size: .62rem; font-weight: 800;
+      background: rgba(244,63,94,.14); color: #fb7185; border: 1px solid rgba(244,63,94,.28);
+      letter-spacing: .03em; text-transform: uppercase; white-space: nowrap;
+      animation: pulse-glow 2.5s ease-in-out infinite;
+    }
+    .badge-hy {
+      padding: 3px 9px; border-radius: 99px; font-size: .62rem; font-weight: 800;
+      background: rgba(245,158,11,.14); color: #fbbf24; border: 1px solid rgba(245,158,11,.28);
+      letter-spacing: .03em; text-transform: uppercase; white-space: nowrap;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244,63,94,.3) }
+      50% { box-shadow: 0 0 8px 2px rgba(244,63,94,.2) }
+    }
+
+    .q-title { font-size: .9rem; font-weight: 600; line-height: 1.5; flex: 1 }
+
+    .q-toggle {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: rgba(255,255,255,.04); border: 1px solid var(--border);
+      display: grid; place-items: center; flex-shrink: 0;
+      transition: var(--transition); font-size: .8rem; color: var(--text-muted);
+    }
+    .question-card.open .q-toggle { background: rgba(59,130,246,.12); color: var(--accent-blue); transform: rotate(180deg) }
+
+    /* ─── ANSWER ─── */
+    .answer { max-height: 0; overflow: hidden; transition: max-height .5s cubic-bezier(.4, 0, .2, 1) }
+    .question-card.open .answer { max-height: 60000px }
+
+    .answer-inner {
+      padding: 0 22px 22px; border-top: 1px solid var(--border);
+      padding-top: 18px; font-size: .86rem; line-height: 1.9; color: var(--text-secondary);
+    }
+    .answer-inner h4 { color: var(--text-primary); font-size: .9rem; font-weight: 700; margin: 16px 0 7px }
+    .answer-inner h4:first-child { margin-top: 0 }
+    .answer-inner p { margin-bottom: 10px }
+    .answer-inner ul, .answer-inner ol { margin: 8px 0 12px 20px }
+    .answer-inner li { margin-bottom: 5px }
+    .answer-inner strong { color: var(--text-primary); font-weight: 600 }
+    .answer-inner em { color: var(--accent-teal); font-style: normal; font-weight: 500 }
+    .answer-inner code {
+      font-family: var(--font-mono);
+      background: rgba(59,130,246,.1); padding: 2px 7px; border-radius: 4px;
+      font-size: .78rem; color: var(--accent-blue);
+    }
+
+    .formula-block {
+      background: rgba(139,92,246,.07); border: 1px solid rgba(139,92,246,.18);
+      border-radius: var(--radius-sm); padding: 14px 18px; margin: 12px 0;
+      font-family: var(--font-mono); font-size: .82rem; color: #c4b5fd; overflow-x: auto;
+      line-height: 1.7;
+    }
+
+    .diagram-wrap {
+      margin: 16px 0; border-radius: var(--radius-sm); overflow: hidden;
+      border: 1px solid rgba(59,130,246,.15);
+      background: rgba(8,14,28,.5);
+    }
+    .diagram-wrap img {
+      width: 100%; height: auto; display: block;
+      object-fit: contain; max-height: 500px;
+    }
+    .diagram-caption {
+      text-align: center; padding: 8px 12px;
+      font-size: .7rem; color: var(--text-muted); font-weight: 600;
+      letter-spacing: .06em; text-transform: uppercase;
+      background: rgba(8,14,28,.6); border-top: 1px solid var(--border);
+    }
+
+    .comparison-table {
+      width: 100%; border-collapse: separate; border-spacing: 0;
+      margin: 14px 0; border-radius: var(--radius-sm); overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .comparison-table th {
+      background: rgba(59,130,246,.1); color: var(--accent-blue);
+      padding: 9px 13px; text-align: left; font-size: .75rem;
+      font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+    }
+    .comparison-table td {
+      padding: 9px 13px; border-top: 1px solid var(--border);
+      font-size: .8rem; color: var(--text-secondary);
+    }
+    .comparison-table tr:hover td { background: rgba(255,255,255,.02) }
+
+    .conclusion {
+      background: rgba(16,185,129,.06); border-left: 3px solid var(--accent-emerald);
+      padding: 12px 16px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-top: 14px; font-size: .83rem; color: #6ee7b7;
+    }
+
+    .algo-step {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.04);
+    }
+    .algo-step:last-child { border-bottom: none }
+    .step-num {
+      min-width: 26px; height: 26px; border-radius: 50%;
+      background: rgba(59,130,246,.15); color: var(--accent-blue);
+      font-size: .72rem; font-weight: 800; display: grid; place-items: center; flex-shrink: 0;
+    }
+
+    /* ─── SIDEBAR OVERLAY (MOBILE) ─── */
+    .sidebar-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,.6); z-index: 99; opacity: 0; transition: opacity .3s;
+    }
+    .sidebar-overlay.show { display: block; opacity: 1 }
+
+    /* ─── RESPONSIVE ─── */
+    @media(max-width:960px) {
+      .sidebar { transform: translateX(-100%) }
+      .sidebar.open { transform: translateX(0) }
+      .main { margin-left: 0 }
+      .hamburger { display: block }
+      .topbar { padding: 12px 18px }
+      .content { padding: 20px 16px }
+      .hero { padding: 28px 22px }
+      .hero h1 { font-size: 1.5rem }
+      .topics-grid { grid-template-columns: 1fr 1fr }
+      .search-box { width: 150px }
+    }
+
+    @media(max-width:520px) {
+      .content { padding: 16px 12px }
+      .hero { padding: 20px 16px; margin-bottom: 22px }
+      .hero h1 { font-size: 1.25rem }
+      .topics-grid { grid-template-columns: 1fr }
+      .stats-row { flex-direction: column; gap: 8px }
+      .search-box { display: none }
+      .unit-header { flex-direction: column; align-items: flex-start; gap: 12px }
+      .q-header { padding: 14px 16px; flex-wrap: wrap }
+      .q-title { flex: 1 1 100%; margin-top: 6px; order: 3 }
+      .mark-badge { order: 1 }
+      .q-toggle { order: 2; margin-left: auto }
+      .exam-badges { order: 2; margin-left: 0; width: 100% }
+      .answer-inner { padding: 0 14px 16px; padding-top: 14px }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============ SIDEBAR ============ -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-icon">DW<br>DM</div>
+        <div>
+          <h2>DWDM Dashboard</h2>
+          <p>6th Sem · BCA · NEP 2021</p>
+        </div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-label">Syllabus Units</div>
+      <div class="nav-item active" data-unit="1">
+        <span class="unit-num">01</span>Data Warehousing & Business Analysis
+      </div>
+      <div class="nav-item" data-unit="2">
+        <span class="unit-num">02</span>Data Mining, Pre-processing & Association
+      </div>
+      <div class="nav-item" data-unit="3">
+        <span class="unit-num">03</span>Classification & Prediction
+      </div>
+      <div class="nav-item" data-unit="4">
+        <span class="unit-num">04</span>Cluster Analysis
+      </div>
+      <div class="nav-item" data-unit="5">
+        <span class="unit-num">05</span>Mining Complex Data
+      </div>
+    </nav>
+    <div class="sidebar-footer">© 2026 · Created by Srinivas</div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">☰</button>
+        <div class="topbar-title" id="topbarTitle">
+          <span>Unit 1</span>
+          <span class="breadcrumb">/ Data Warehousing &amp; Business Analysis</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <input type="text" class="search-box" id="searchBox" placeholder="Search topics…" />
+        <div class="progress-pill" id="progressPill">0 / 0 read</div>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <div class="content" id="contentArea">
+
+      <!-- ─── HERO ─── -->
+      <div class="hero">
+        <div class="hero-tag">📊 DWDM Exam Prep</div>
+        <h1>Data <span>Warehouse</span> &amp; Data Mining</h1>
+        <p>6th Semester BCA · NEP 2021 Curriculum. Complete exam dashboard covering all 5 units with
+          2-mark, 4-mark &amp; 10-mark Q&amp;A. Exam-relevant topics are highlighted with
+          <strong style="color:#fb7185">PYQ</strong> and <strong style="color:#fbbf24">High Yield</strong> badges.</p>
+        <div class="stats-row">
+          <div class="stat"><div class="val">5</div><div class="lbl">Units</div></div>
+          <div class="stat"><div class="val">35+</div><div class="lbl">Questions</div></div>
+          <div class="stat"><div class="val">2·4·10</div><div class="lbl">Mark Types</div></div>
+          <div class="stat"><div class="val">5</div><div class="lbl">Diagrams</div></div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════════════════════ -->
+      <!--                       UNIT 1                          -->
+      <!-- ══════════════════════════════════════════════════════ -->
+      <div class="unit-section unit-1 active" id="unit-1">
+        <div class="unit-header">
+          <div class="unit-badge">U1</div>
+          <div>
+            <h2>Data Warehousing &amp; Business Analysis</h2>
+            <div class="subtitle">Architecture · ETL · Schemas · OLAP · Multidimensional Analysis</div>
+          </div>
+        </div>
+
+        <div class="topics-grid">
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-blue)"></span>Data Warehouse vs DBMS</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-cyan)"></span>ETL Process</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-purple)"></span>Metadata</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-amber)"></span>3-Tier Architecture</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-teal)"></span>Star Schema</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-rose)"></span>Snowflake Schema</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-emerald)"></span>OLAP Operations</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-indigo)"></span>Multidimensional Analysis</div>
+        </div>
+
+        <!-- 2-MARK -->
+        <div class="section-divider"><span class="mark-label">2-Mark Questions</span></div>
+
+        <!-- Q1 -->
+        <div class="question-card" id="q1-1">
+          <div class="q-header" onclick="toggleCard('q1-1')">
+            <span class="mark-badge mark-2">2 Marks</span>
+            <span class="q-title">Q1. Define Data Warehouse. How is it different from a DBMS?</span>
+            <div class="exam-badges"><span class="badge-pyq">PYQ</span><span class="badge-hy">High Yield</span></div>
+            <span class="q-toggle">▾</span>
+          </div>
+          <div class="answer">
+            <div class="answer-inner">
+              <h4>Definition of Data Warehouse</h4>
+              <p>A <strong>Data Warehouse</strong> is a large, centralized repository that stores integrated, historical data collected from multiple heterogeneous sources (DBMS, files, external feeds). Its primary goal is analytical processing and decision support — not day-to-day transactions.</p>
+              <h4>Data Warehouse vs DBMS</h4>
+              <table class="comparison-table">
+                <thead><tr><th>Aspect</th><th>DBMS</th><th>Data Warehouse</th></tr></thead>
+                <tbody>
+                  <tr><td>Purpose</td><td>Operational / Transactional</td><td>Analytical / Decision Support</td></tr>
+                  <tr><td>Data type</td><td>Current, up-to-date</td><td>Historical (years of data)</td></tr>
+                  <tr><td>Schema</td><td>ER Model (normalized)</td><td>Star / Snowflake (denormalized)</td></tr>
+                  <tr><td>Query type</td><td>Simple CRUD operations</td><td>Complex aggregation queries</td></tr>
+                  <tr><td>Size</td><td>MB to GB</td><td>TB to PB</td></tr>
+                </tbody>
+              </table>
+              <div class="conclusion">A Data Warehouse is subject-oriented, integrated, time-variant, and non-volatile — the four defining characteristics (Inmon's definition).</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="question-card" id="q1-2">
+          <div class="q-header" onclick="toggleCard('q1-2')">
+            <span class="mark-badge mark-2">2 Marks</span>
+            <span class="q-title">Q2. What is Metadata in a Data Warehouse?</span>
+            <div class="exam-badges"><span class="badge-pyq">PYQ</span></div>
+            <span class="q-toggle">▾</span>
+          </div>
+          <div class="answer">
+            <div class="answer-inner">
+              <h4>Definition</h4>
+              <p><strong>Metadata</strong> is "data about data." In a data warehouse context, it describes the structure, source, transformation rules, and lineage of the data stored in the warehouse.</p>
+              <h4>Types of Metadata</h4>
+              <ul>
+                <li><strong>Technical Metadata:</strong> Database schemas, data types, table structures, ETL job details.</li>
+                <li><strong>Business Metadata:</strong> Business definitions, data ownership, KPI definitions.</li>
+                <li><strong>Operational Metadata:</strong> Audit logs, job execution history, data lineage.</li>
+              </ul>
+              <h4>Role</h4>
+              <p>Metadata enables data governance, impact analysis, query optimization, and acts as a foundation for BI tools. It is stored in a dedicated <em>Metadata Repository</em>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-MARK -->
+        <div class="section-divider"><span class="mark-label">4-Mark Questions</span></div>
+
+        <!-- Q3 -->
+        <div class="question-card" id="q1-3">
+          <div class="q-header" onclick="toggleCard('q1-3')">
+            <span class="mark-badge mark-4">4 Marks</span>
+            <span class="q-title">Q3. Explain the Data Warehouse Design Process (Steps of Implementation).</span>
+            <div class="exam-badges"><span class="badge-pyq">PYQ</span><span class="badge-hy">High Yield</span></div>
+            <span class="q-toggle">▾</span>
+          </div>
+          <div class="answer">
+            <div class="answer-inner">
+              <h4>Steps in Data Warehouse Implementation</h4>
+              <div class="algo-step"><span class="step-num">1</span><div><strong>Requirements Analysis &amp; Capacity Planning:</strong> Identify business goals, select hardware/software, consult management. Define what data to store and how much.</div></div>
+              <div class="algo-step"><span class="step-num">2</span><div><strong>Integration:</strong> Integrate user tools, server storage, and software components into a cohesive environment.</div></div>
+              <div class="algo-step"><span class="step-num">3</span><div><strong>Designing Schema:</strong> Model fact tables and dimension tables. Choose between Star, Snowflake, or Fact Constellation schemas. Use ER modeling tools.</div></div>
+              <div class="algo-step"><span class="step-num">4</span><div><strong>Modeling (Physical):</strong> Design physical data partitioning, indexing strategies, access methods, and data locations for performance.</div></div>
+              <div class="algo-step"><span class="step-num">5</span><div><strong>Connecting Drivers:</strong> Identify data sources and establish connectivity via ODBC drivers, gateway, or wrappers.</div></div>
+              <div class="algo-step"><span class="step-num">6</span><div><strong>ETL Phase:</strong> Extract data from sources → Transform (clean, integrate) → Load into the warehouse. Use ETL tools like Informatica, Talend, SSIS.</div></div>
+              <div class="conclusion">The four design perspectives: <em>Top-down view</em> (business needs), <em>Data Source view</em> (operational data), <em>Data Warehouse view</em> (fact + dimension tables), <em>Business Query view</em> (end-user perspective).</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="question-card" id="q1-4">
+          <div class="q-header" onclick="toggleCard('q1-4')">
+            <span class="mark-badge mark-4">4 Marks</span>
+            <span class="q-title">Q4. Explain Star Schema, Snowflake Schema, and Fact Constellation Schema with diagrams.</span>
+            <div class="exam-badges"><span class="badge-pyq">PYQ</span><span class="badge-hy">High Yield</span></div>
+            <span class="q-toggle">▾</span>
+          </div>
+          <div class="answer">
+            <div class="answer-inner">
+              <h4>Star Schema</h4>
+              <p>A central <strong>Fact Table</strong> surrounded by <strong>Dimension Tables</strong> in a star-like pattern. Dimension tables are <em>denormalized</em> — simple and fast for queries. Example: Sales Fact connected to Date, Product, Store, and Customer dimensions.</p>
+              <h4>Snowflake Schema</h4>
+              <p>Extension of Star Schema where dimension tables are <strong>normalized</strong> into multiple related tables. Reduces redundancy but increases join complexity. Example: Product Dim → Category Dim → Supplier Dim.</p>
+              <h4>Fact Constellation Schema (Galaxy Schema)</h4>
+              <p>Multiple fact tables sharing common dimension tables. Used for complex data warehouse environments. Example: Sales Fact and Inventory Fact both share Date and Product dimensions.</p>
+              <div class="diagram-wrap">
+                <img src="C:\Users\srinivas\.gemini\antigravity-ide\brain\13e2f96c-c457-4449-a00b-b078050b3d42\schema_types_1780495127337.png" alt="Star, Snowflake, and Fact Constellation Schemas Diagram" />
+                <div class="diagram-caption">📐 Star · Snowflake · Fact Constellation Schemas</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10-MARK -->
+        <div class="section-divider"><span class="mark-label">10-Mark Questions</span></div>
+
+        <!-- Q5 -->
+        <div class="question-card" id="q1-5">
+          <div class="q-header" onclick="toggleCard('q1-5')">
+            <span class="mark-badge mark-10">10 Marks</span>
+            <span class="q-title">Q5. Explain the Three-Tier Data Warehouse Architecture in detail.</span>
+            <div class="exam-badges"><span class="badge-hy">High Yield</span></div>
+            <span class="q-toggle">▾</span>
+          </div>
+          <div class="answer">
+            <div class="answer-inner">
+              <div class="diagram-wrap">
+                <img src="C:\Users\srinivas\.gemini\antigravity-ide\brain\13e2f96c-c457-4449-a00b-b078050b3d42\dw_architecture_1780495114168.png" alt="Three-Tier Data Warehouse Architecture Diagram" />
+                <div class="diagram-caption">🏗️ Three-Tier Data Warehouse Architecture</div>
+              </div>
+              <h4>Tier 1: Bottom Tier — Data Warehouse Server</h4>
+              <p>The <strong>foundation tier</strong> contains the actual data warehouse server where integrated data is stored. It includes:</p>
+              <ul>
+                <li><strong>Operational Databases:</strong> Source OLTP systems (sales DB, HR DB, financial DB).</li>
+                <li><strong>ETL Tools:</strong> Extract-Transform-Load pipeline that cleans and populates the warehouse.</li>
+                <li><strong>Data Warehouse:</strong> The central integrated repository of historical data.</li>
+                <li><strong>Data Marts:</strong> Department-specific subsets of the warehouse (e.g., Marketing Mart, Finance Mart).</li>
+              </ul>
+              <h4>Tier 2: Middle Tier — OLAP Server</h4>
+              <p>The <strong>processing tier</strong> uses OLAP (Online Analytical Processing) servers for fast multidimensional analysis:</p>
+              <ul>
+                <li><strong>ROLAP (Relational OLAP):</strong> Works on top of relational databases; scales well.</li>
+                <li><strong>MOLAP (Multidimensional OLAP):</strong> Uses pre-computed multidimensional cubes; faster query response.</li>
+                <li><strong>HOLAP (Hybrid OLAP):</strong> Combines ROLAP and MOLAP for best of both worlds.</li>
+              </ul>
+              <h4>Tier 3: Top Tier — Front-End Client Tools</h4>
+              <p>The <strong>presentation tier</strong> where end users interact with data:</p>
+              <ul>
+                <li><strong>Reporting Tools:</strong> Power BI, Tableau, Crystal Reports.</li>
+                <li><strong>Query Tools:</strong> SQL clients, ad-hoc query builders.</li>
+                <li><strong>Data Mining Tools:</strong> Pattern discovery, predictive analytics.</li>
+                <li><strong>OLAP Client Tools:</strong> Spreadsheet-like drill-down interfaces.</li>
+              </ul>
+              <h4>OLAP Operations</h4>
+              <ul>
+                <li><strong>Roll-up:</strong> Aggregate data (city → state → country).</li>
+                <li><strong>Drill-down:</strong> Navigate to finer granularity (year → quarter → month).</li>
+                <li><strong>Slice:</strong> Select a single dimension value (e.g., only Q1 data).</li>
+                <li><strong>Dice:</strong> Select sub-cube by specifying values on multiple dimensions.</li>
+                <li><strong>Pivot (Rotate):</strong> Reorient the data cube for alternative presentation.</li>
+              </ul>
+              <div class="conclusion">The three-tier architecture separates concerns: data storage, analytical processing, and user presentation — enabling scalable, high-performance enterprise analytics.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="question-card" id="q1-6">
+          <div class="q-header" onclick="toggleCard('q1-6')">
+            <span class="mark-badge mark-10">10 Marks</span>
+            <span class="q-title">Q6. Explain Multidimensional Databases and OLAP Cubes. What are the OLAP operations?</span>
+            <div class="exam-badges"><span class="badge-pyq">PYQ</span><span class="badge-hy">High Yield</span></div>
+            <span class="q-toggle">▾</span>
+          </div>
+          <div class="answer">
+            <div class="answer-inner">
+              <h4>Multidimensional Data Model</h4>
+              <p>Data is modeled as a <strong>data cube</strong> — a multidimensional structure where each dimension represents a business attribute (e.g., Time, Location, Product) and cells contain measure values (e.g., Sales Amount, Profit).</p>
+              <div class="formula-block">
+// Example 3D Cube
+Dimensions: Time (Year, Quarter, Month)
+            Location (City, State, Country)
+            Product (Category, Brand, Item)
+Measures: Total_Sales, Avg_Revenue, Count_Orders
+
+// Cuboid lattice — from base cuboid to apex (grand total)
+All → {Time} → {Time, Product} → {Time, Product, Location}
+</div>
+              <h4>Key OLAP Operations</h4>
+              <ul>
+                <li><strong>Roll-up (Drill-up):</strong> Aggregate along a dimension hierarchy. E.g., monthly sales → quarterly → annual.</li>
+                <li><strong>Drill-down:</strong> Navigate to finer granularity. E.g., annual → quarterly → monthly.</li>
+                <li><strong>Slice:</strong> Fix one dimension to a single value, producing a 2D plane. E.g., Sales for Year=2024.</li>
+                <li><strong>Dice:</strong> Create a sub-cube by specifying ranges on two or more dimensions. E.g., Q1+Q2 × {Electronics, Books}.</li>
+                <li><strong>Pivot (Rotate):</strong> Reorient the cube's view axes for different analytical perspectives.</li>
+              </ul>
+              <h4>ROLAP vs MOLAP vs HOLAP</h4>
+              <table class="comparison-table">
+                <thead><tr><th>Type</th><th>Storage</th><th>Speed</th><th>Scalability</th></tr></thead>
+                <tbody>
+                  <tr><td>ROLAP</td><td>Relational DB</td><td>Moderate</td><td>Very High</td></tr>
+                  <tr><td>MOLAP</td><td>MD Cube files</td><td>Very Fast</td><td>Limited</td></tr>
+                  <tr><td>HOLAP</td><td>Both</td><td>Fast</td><td>High</td></tr>
+                </tbody>
+              </table>
+              <div class="conclusion">Multidimensional analysis via OLAP cubes allows analysts to view data from different angles, enabling faster, more intuitive business intelligence than traditional SQL queries.</div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /unit-1 -->
+
+      <!-- ══════════════════════════════════════════════════════ -->
+      <!--                       UNIT 2                          -->
+      <!-- ══════════════════════════════════════════════════════ -->
+      <div class="unit-section unit-2" id="unit-2">
+        <div class="unit-header">
+          <div class="unit-badge">U2</div>
+          <div>
+            <h2>Data Mining · Pre-processing &amp; Association Rules</h2>
+            <div class="subtitle">Functionalities · Cleaning · Reduction · Apriori Algorithm</div>
+          </div>
+        </div>
+
+        <div class="topics-grid">
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-purple)"></span>Data Mining Challenges</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-blue)"></span>Data Cleaning / Noise</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-cyan)"></span>Data Integration</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-amber)"></span>Data Reduction</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-teal)"></span>Association Rules</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-rose)"></span>Apriori Algorithm</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-emerald)"></span>Support &amp; Confidence</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-indigo)"></span>Discretization</div>
+        </div>
+
+        <!-- 2-MARK -->
+        <div class="section-divider"><span class="mark-label">2-Mark Questions</span></div>
+
+        <div class="question-card" id="q2-1">
+          <div class="q-header" onclick="toggleCard('q2-1')">
+            <span class="mark-badge mark-2">2 Marks</span>
+            <span class="q-title">Q1. Define Data Mining. What is Noise Data and how is it handled?</span>
+            <div class="exam-badges"><span class="badge-pyq">PYQ</span></div>
+            <span class="q-toggle">▾</span>
+          </div>
+          <div class="answer">
+            <div class="answer-inner">
+              <h4>Data Mining</h4>
+              <p><strong>Data Mining</strong> is the process of discovering hidden patterns, correlations, anomalies, and useful knowledge from large datasets using statistical, mathematical, and machine learning techniques. It is also known as <em>Knowledge Discovery in Databases (KDD)</em>.</p>
+              <h4>Noise Data</h4>
+              <p><strong>Noise</strong> refers to random errors, corrupted values, or irrelevant data points that distort analysis. Examples include measurement errors, data entry mistakes, and outliers from sensor malfunctions.</p>
+              <h4>Handling Noise</h4>
+              <ul>
+                <li><strong>Binning:</strong> Sort data, partition into bins, smooth by bin means/boundaries.</li>
+                <li><strong>Regression:</strong> Fit data to a regression function to smooth values.</li>
+                <li><strong>Clustering:</strong> Detect and remove outlier clusters.</li>
+                <li><strong>Imputation:</strong> Replace noisy/missing values with mean, median, or mode.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-MARK -->
+        <div class="section-divider"><span class="mark-label">4-Mark Questions</span></div>
+
+        <div class="question-card" id="q2-2">
+          <div class="q-header" onclick="toggleCard('q2-2')">
+            <span class="mark-badge mark-4">4 Marks</span>
+            <span class="q-title">Q2. What are the various forms of Data Pre-processing? Explain each briefly.</span>
+            <div class="exam-badges"><span class="badge-pyq">PYQ</span><span class="badge-hy">High Yield</span></div>
+            <span class="q-toggle">▾</span>
+          </div>
+          <div class="answer">
+            <div class="answer-inner">
+              <h4>Forms of Data Pre-processing</h4>
+              <div class="algo-step"><span class="step-num">1</span><div><strong>Data Cleaning:</strong> Handle missing values, smooth noisy data, identify/remove outliers, resolve inconsistencies. Methods: binning, regression, clustering.</div></div>
+              <div class="algo-step"><span class="step-num">2</span><div><strong>Data Integration:</strong> Merge data from multiple sources into a coherent data store. Handle schema conflicts, redundancy (using correlation analysis), and data value conflicts.</div></div>
+              <div class="algo-step"><span class="step-num">3</span><div><strong>Data Transformation:</strong> Normalize data (min-max, z-score), aggregate, generalize using concept hierarchies. Converts data into forms suitable for mining.</div></div>
+              <div class="algo-step"><span class="step-num">4</span><div><strong>Data Reduction:</strong> Reduce dataset volume while preserving analytical integrity. Techniques: dimensionality reduction (PCA), numerosity reduction (sampling, clustering), data compression.</div></div>
+              <div class="algo-step"><span class="step-num">5</span><div><strong>Data Discretization:</strong> Convert continuous attributes to discrete/categorical values using binning, histogram analysis, entropy-based partitioning, or concept hierarchy generation.</div></div>
+              <div class="conclusion">Pre-processing is crucial: "garbage in, garbage out." Quality mining requires quality data.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="question-card" id="q2-3">
+          <div class="q-header" onclick="toggleCard('q2-3')">
+            <span class="mark-badge mark-4">4 Marks</span>
+            <span class="q-title">Q3. Explain Data Reduction techniques used in Data Mining.</span>
+            <div class="exam-badges"><span class="badge-pyq">PYQ</span></div>
+            <span class="q-toggle">▾</span>
+          </div>
+          <div class="answer">
+            <div class="answer-inner">
+              <h4>Data Reduction Strategies</h4>
+              <ul>
+                <li><strong>Dimensionality Reduction:</strong> Reduce the number of attributes. Methods include PCA (Principal Component Analysis), wavelet transforms, and feature selection. Removes irrelevant/redundant attributes.</li>
+                <li><strong>Numerosity Reduction:</strong> Replace original data with smaller data representations.
+                  <ul>
+                    <li><em>Parametric:</em> Regression models (linear, multiple).</li>
+                    <li><em>Non-parametric:</em> Histograms, clustering, sampling.</li>
+                  </ul>
+                </li>
+                <li><strong>Data Compression:</strong> Encode data using fewer bits. Lossless (string compression) or lossy (wavelet compression, PCA).</li>
+                <li><strong>Data Cube Aggregation:</strong> Summarize data across dimensions using aggregation functions (SUM, COUNT, AVG).</li>
+                <li><strong>Attribute Subset Selection:</strong> Select only the most relevant attributes using greedy algorithms, decision tree induction, or filter/wrapper methods.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10-MARK -->
+        <div class="section-divider"><span class="mark-label">10-Mark Questions</span></div>
+
+        <div class="question-card" id="q2-4">
+          <div class="q-header" onclick="toggleCard('q2-4')">
+            <span class="mark-badge mark-10">10 Marks</span>
+            <span class="q-title">Q4. What are the challenges of Data Mining? Explain the KDD process.</span>
+            <div class="exam-badges"><span class="badge-pyq">PYQ</span><span class="badge-hy">High Yield</span></div>
+            <span class="q-toggle">▾</span>
+          </div>
+          <div class="answer">
+            <div class="answer-inner">
+              <h4>Challenges of Data Mining</h4>
+              <ul>
+                <li><strong>Mining Methodology Issues:</strong> Mining different kinds of knowledge (classification, clustering, association) from diverse databases; handling noise and incomplete data.</li>
+                <li><strong>User Interaction Issues:</strong> Making mining interactive, integrating background knowledge, presenting results at appropriate abstraction levels.</li>
+                <li><strong>Efficiency and Scalability:</strong> Mining must be efficient on large databases (terabytes to petabytes). Parallel, distributed, and incremental algorithms are needed.</li>
+                <li><strong>Diversity of Data:</strong> Structured relational data, semi-structured (XML), unstructured (text, multimedia), spatial, temporal, and streaming data each require specialized techniques.</li>
+                <li><strong>Privacy and Security:</strong> Preserving individual privacy while mining sensitive data. Regulations like GDPR must be respected.</li>
+                <li><strong>Pattern Evaluation:</strong> Not all discovered patterns are interesting. Interestingness measures (support, confidence, lift) help filter meaningful patterns.</li>
+              </ul>
+              <h4>KDD (Knowledge Discovery in Databases) Process</h4>
+              <div class="algo-step"><span class="step-num">1</span><div><strong>Data Selection:</strong> Identify relevant data for the target mining task.</div></div>
+              <div class="algo-step"><span class="step-num">2</span><div><strong>Data Pre-processing:</strong> Clean, integrate, and transform data.</div></div>
+              <div class="algo-step"><span class="step-num">3</span><div><strong>Data Transformation:</strong> Dimensionality reduction, feature selection.</div></div>
+              <div class="algo-step"><span class="step-num">4</span><div><strong>Data Mining:</strong> Apply algorithms (classification, clustering, association).</div></div>
+              <div class="algo-step"><span class="step-num">5</span><div><strong>Interpretation &amp; Evaluation:</strong> Identify interesting patterns, visualize, report findings.</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="question-card" id="q2-5">
+          <div class="q-header" onclick="toggleCard('q2-5')">
+            <span class="mark-badge mark-10">10 Marks</span>
+            <span class="q-title">Q5. Explain the Apriori Algorithm for Association Rule Mining with a worked example.</span>
+            <div class="exam-badges"><span class="badge-pyq">PYQ</span><span class="badge-hy">High Yield</span></div>
+            <span class="q-toggle">▾</span>
+          </div>
+          <div class="answer">
+            <div class="answer-inner">
+              <h4>Association Rule Mining — Key Terms</h4>
+              <div class="formula-block">Support(A→B)    = P(A ∪ B) = transactions containing both A and B / total transactions
+Confidence(A→B) = P(B|A)   = Support(A ∪ B) / Support(A)
+Lift(A→B)       = Confidence(A→B) / Support(B)
+  — Lift > 1 means A and B are positively correlated</div>
+              <h4>Apriori Algorithm Steps</h4>
+              <div class="algo-step"><span class="step-num">1</span><div>Scan database → count all 1-itemsets → generate L1 (frequent 1-itemsets with support ≥ min_support).</div></div>
+              <div class="algo-step"><span class="step-num">2</span><div>Join L(k-1) with itself to generate candidate k-itemsets C(k). Apply the <em>Apriori property</em>: any subset of a frequent itemset must also be frequent (prune candidates with infrequent subsets).</div></div>
+              <div class="algo-step"><span class="step-num">3</span><div>Scan database to count support of each candidate in C(k). Prune those below min_support → get L(k).</div></div>
+              <div class="algo-step"><span class="step-num">4</span><div>Repeat until no new frequent itemsets found.</div></div>
+              <div class="algo-step"><span class="step-num">5</span><div>Generate association rules from frequent itemsets: for each frequent itemset l, generate all non-empty subsets. For subset s, output rule (s → l–s) if confidence ≥ min_confidence.</div></div>
+              <h4>Worked Example</h4>
+              <div class="formula-block">Transactions (min_support = 2, min_confidence = 60%):
+T1: {Bread, Milk}
+T2: {Bread, Diapers, Beer, Eggs}
+T3: {Milk, Diapers, Beer, Cola}
+T4: {Bread, Milk, Diapers, Beer}
+T5: {Bread, Milk, Diapers, Cola}
+
+C1 (all items): Bread=4, Milk=4, Diapers=4, Beer=3, Cola=2, Eggs=1
+L1 (support≥2): {Bread}=4, {Milk}=4, {Diapers}=4, {Beer}=3, {Cola}=2
+
+C2 (join L1): {Bread,Milk}=3, {Bread,Diapers}=3, {Bread,Beer}=2, 
+              {Milk,Diapers}=3, {Milk,Beer}=2, {Diapers,Beer}=3
+L2 (all ≥2):  {Bread,Milk}, {Bread,Diapers}, {Milk,Diapers}, {Diapers,Beer}...
+
+Rule: {Diapers}→{Beer}  conf = 3/4 = 75% ✔ (≥60%)
+Rule: {Beer}→{Diapers}  conf = 3/3 = 100% ✔</div>
+              <div class="diagram-wrap">
+                <img src="C:\Users\srinivas\.gemini\antigravity-ide\brain\13e2f96c-c457-4449-a00b-b078050b3d42\apriori_algorithm_1780495155753.png" alt="Apriori Algorithm Control Flow Diagram" />
+                <div class="diagram-caption">🔗 Apriori Algorithm — Control Flow & Candidate Generation</div>
+              </div>
+              <div class="conclusion">Apriori's key limitation: multiple database scans and large candidate sets for dense datasets. FP-Growth solves this without candidate generation.</div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /unit-2 -->
+
+      <!-- ══════════════════════════════════════════════════════ -->
+      <!--                       UNIT 3                          -->
+      <!-- ══════════════════════════════════════════════════════ -->
+      <div class="unit-section unit-3" id="unit-3">
+        <div class="unit-header">
+          <div class="unit-badge">U3</div>
+          <div>
+            <h2>Classification &amp; Prediction</h2>
+            <div class="subtitle">Decision Trees · Bayes · Backpropagation · SVM · KNN · Accuracy Measures</div>
+          </div>
+        </div>
+
+        <div class="topics-grid">
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-teal)"></span>Classification vs Prediction</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-blue)"></span>Decision Trees (ID3)</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-purple)"></span>Bayesian Classification</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-amber)"></span>Backpropagation NN</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-rose)"></span>SVM</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-cyan)"></span>KNN (Lazy Learner)</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-emerald)"></span>Accuracy &amp; Error Measures</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-indigo)"></span>Rule-Based Classification</div>
+        </div>
+
+        <!-- 2-MARK -->
+        <div class="section-divider"><span class="mark-label">2-Mark Questions</span></div>
+
+        <div class="question-card" id="q3-1">
+          <div class="q-header" onclick="toggleCard('q3-1')">
+            <span class="mark-badge mark-2">2 Marks</span>
+            <span class="q-title">Q1. Differentiate between Classification and Prediction.</span>
+            <div class="exam-badges"><span class="badge-pyq">PYQ</span></div>
+            <span class="q-toggle">▾</span>
+          </div>
+          <div class="answer">
+            <div class="answer-inner">
+              <table class="comparison-table">
+                <thead><tr><th>Aspect</th><th>Classification</th><th>Prediction</th></tr></thead>
+                <tbody>
+                  <tr><td>Output</td><td>Discrete class labels (categorical)</td><td>Continuous numeric values</td></tr>
+                  <tr><td>Goal</td><td>Assign data to a predefined class</td><td>Estimate future numerical values</td></tr>
+                  <tr><td>Example</td><td>Spam / Not Spam; Disease / Healthy</td><td>Predict salary, stock price</td></tr>
+                  <tr><td>Algorithms</td><td>Decision Trees, Naïve Bayes, SVM</td><td>Linear Regression, Neural Networks</td></tr>
+                  <tr><td>Evaluation</td><td>Accuracy, Precision, Recall, F1</td><td>RMSE, MAE, R²</td></tr>
+                </tbody>
+              </table>
+              <div class="conclusion">Classification deals with <em>categories</em>; Prediction deals with <em>quantities</em>. Both are forms of supervised learning.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="question-card" id="q3-2">
+          <div class="q-header" onclick="toggleCard('q3-2')">
+            <span class="mark-badge mark-2">2 Marks</span>
+            <span class="q-title">Q2. What is Back Propagation in Neural Networks?</span>
+            <div class="exam-badges"><span class="badge-pyq">PYQ</span></div>
+            <span class="q-toggle">▾</span>
+          </div>
+          <div class="answer">
+            <div class="answer-inner">
+              <h4>Back Propagation</h4>
+              <p><strong>Backpropagation</strong> is the training algorithm for multilayer feedforward neural networks. It works in two phases:</p>
+              <ul>
+                <li><strong>Forward Pass:</strong> Input propagates through layers → output is computed.</li>
+                <li><strong>Backward Pass:</strong> Error (loss) is calculated and propagated backwards through the network. Weights are updated using <em>gradient descent</em>.</li>
+              </ul>
+              <div class="formula-block">Error E = ½ Σ (target_k - output_k)²
+Weight Update: Δw_ij = η × δ_j × o_i
+where η = learning rate, δ_j = error signal, o_i = output of previous layer
+δ_j (output layer) = o_j(1-o_j)(t_j - o_j)
+δ_j (hidden layer) = o_j(1-o_j) Σ δ_k × w_jk</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-MARK -->
+        <div class="section-divider"><span class="mark-label">4-Mark Questions</span></div>
+
+        <div class="question-card" id="q3-3">
+          <div class="q-header" onclick="toggleCard('q3-3')">
+            <span class="mark-badge mark-4">4 Marks</span>
+            <span class="q-title">Q3. What are the issues in Classification? Explain Accuracy and Error Measures.</span>
+            <div class="exam-badges"><span class="badge-pyq">PYQ</span><span class="badge-hy">High Yield</span></div>
+            <span class="q-toggle">▾</span>
+          </div>
+          <div class="answer">
+            <div class="answer-inner">
+              <h4>Issues in Classification</h4>
+              <ul>
+                <li><strong>Overfitting:</strong> Model learns training data too well, fails on unseen data. Use pruning, regularization, cross-validation.</li>
+                <li><strong>Missing Values:</strong> Handle via imputation or special "missing" category.</li>
+                <li><strong>Class Imbalance:</strong> Biased training when one class dominates. Use SMOTE or weighted loss.</li>
+                <li><strong>Irrelevant Features:</strong> Feature selection/reduction needed.</li>
+                <li><strong>Scalability:</strong> Algorithm must handle large datasets efficiently.</li>
+              </ul>
+              <h4>Accuracy &amp; Error Measures</h4>
+              <div class="formula-block">Confusion Matrix (Binary Classification):
+             Predicted +   Predicted -
+Actual +  |  TP (True+)  |  FN (False-) |
+Actual -  |  FP (False+) |  TN (True-)  |
+
+Accuracy  = (TP + TN) / (TP + TN + FP + FN)
+Error Rate = 1 - Accuracy = (FP + FN) / Total
+Precision  = TP / (TP + FP)   — of all predicted +, how many are truly +?
+Recall     = TP / (TP + FN)   — of all actual +, how many were found?
+F1 Score   = 2 × (Precision × Recall) / (Precision + Recall)</div>
+              <p>For regression/prediction: <strong>RMSE</strong> = √(Σ(actual−predicted)²/n), <strong>MAE</strong> = Σ|actual−predicted|/n.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10-MARK -->
+        <div class="section-divider"><span class="mark-label">10-Mark Questions</span></div>
+
+        <div class="question-card" id="q3-4">
+          <div class="q-header" onclick="toggleCard('q3-4')">
+            <span class="mark-badge mark-10">10 Marks</span>
+            <span class="q-title">Q4. Explain K-Nearest Neighbor (KNN) Algorithm with example. What are its advantages and disadvantages?</span>
+            <div class="exam-badges"><span class="badge-pyq">PYQ</span><span class="badge-hy">High Yield</span></div>
+            <span class="q-toggle">▾</span>
+          </div>
+          <div class="answer">
+            <div class="answer-inner">
+              <h4>K-Nearest Neighbor (KNN) — A Lazy Learner</h4>
+              <p>KNN is a <strong>non-parametric, instance-based (lazy) learner</strong> — it stores all training instances and only computes when a query arrives. There is no explicit training phase.</p>
+              <h4>Algorithm Steps</h4>
+              <div class="algo-step"><span class="step-num">1</span><div>Store all training data points with their class labels.</div></div>
+              <div class="algo-step"><span class="step-num">2</span><div>For a query point x, compute its distance to every training point using Euclidean (or other) distance.</div></div>
+              <div class="algo-step"><span class="step-num">3</span><div>Select the K closest training points (K nearest neighbors).</div></div>
+              <div class="algo-step"><span class="step-num">4</span><div>Assign the class by majority vote among the K neighbors (for classification) or average their values (for regression).</div></div>
+              <div class="formula-block">Euclidean Distance: d(x, y) = √(Σ(x_i - y_i)²)
+Manhattan Distance: d(x, y) = Σ|x_i - y_i|
+Minkowski Distance: d(x, y) = (Σ|x_i - y_i|^p)^(1/p)
+
+For K=3 query: {Class A, Class A, Class B} → Majority vote → Class A
+Weighted KNN: weight = 1/d² (closer neighbors have higher weight)</div>
+              <div class="diagram-wrap">
+                <img src="C:\Users\srinivas\.gemini\antigravity-ide\brain\13e2f96c-c457-4449-a00b-b078050b3d42\knn_diagram_1780495208786.png" alt="K-Nearest Neighbor Classification Diagram" />
+                <div class="diagram-caption">📍 KNN Classification — K=3 vs K=5 Decision Boundary</div>
+              </div>
+              <h4>Choosing K</h4>
+              <ul>
+                <li>Small K (e.g., K=1): Sensitive to noise, overfits.</li>
+                <li>Large K: Smoother boundary but may underfit.</li>
+                <li>Use cross-validation to find optimal K. Typically K = √n (n = training samples).</li>
+              </ul>
+              <h4>Advantages vs Disadvantages</h4>
+              <table class="comparison-table">
+                <thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead>
+                <tbody>
+                  <tr><td>Simple, no training phase</td><td>Slow prediction (O(n) per query)</td></tr>
+                  <tr><td>Naturally multi-class</td><td>High memory usage (stores all data)</td></tr>
+                  <tr><td>Adapts to new data easily</td><td>Sensitive to irrelevant features</td></tr>
+                  <tr><td>No assumption about data distribution</td><td>Curse of dimensionality</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="question-card" id="q3-5">
+          <div class="q-header" onclick="toggleCard('q3-5')">
+            <span class="mark-badge mark-10">10 Marks</span>
+            <span class="q-title">Q5. Explain Bayes Theorem and Naïve Bayes Classification with an example.</span>
+            <div class="exam-badges"><span class="badge-pyq">PYQ</span><span class="badge-hy">High Yield</span></div>
+            <span class="q-toggle">▾</span>
+          </div>
+          <div class="answer">
+            <div class="answer-inner">
+              <h4>Bayes Theorem</h4>
+              <div class="formula-block">P(H|X) = P(X|H) × P(H) / P(X)
+
+Where:
+  H = Hypothesis (class label)
+  X = Evidence (observed features)
+  P(H|X) = Posterior Probability (probability of H given X)
+  P(X|H) = Likelihood (probability of observing X given H is true)
+  P(H)   = Prior Probability of H
+  P(X)   = Marginal Probability of X (normalizing constant)</div>
+              <h4>Naïve Bayes Classifier</h4>
+              <p>Assumes all features are <strong>conditionally independent</strong> given the class label (the "naïve" assumption). Despite this simplification, it performs very well in practice.</p>
+              <div class="formula-block">Class = argmax P(C_i) × ∏ P(x_j | C_i)
+                    over all classes C_i
+
+Example: Is email SPAM or NOT SPAM?
+Training: P(SPAM)=0.4, P(NOT SPAM)=0.6
+P("win"|SPAM)=0.7, P("win"|NOT SPAM)=0.1
+P("free"|SPAM)=0.6, P("free"|NOT SPAM)=0.05
+
+Email contains ["win", "free"]:
+P(SPAM|email)    ∝ 0.4 × 0.7 × 0.6 = 0.168
+P(NOT SPAM|email) ∝ 0.6 × 0.1 × 0.05 = 0.003
+→ Classify as SPAM (higher posterior)</div>
+              <h4>Decision Tree Classification</h4>
+              <p>Decision trees split data recursively using the attribute with highest <strong>Information Gain</strong> (or lowest <strong>Gini Impurity</strong>).</p>
+              <div class="formula-block">Entropy H(S) = -Σ p_i × log₂(p_i)
+Information Gain IG(S,A) = H(S) - Σ |S_v|/|S| × H(S_v)
+Gini Impurity G(S) = 1 - Σ p_i²</div>
+              <div class="diagram-wrap">
+                <img src="C:\Users\srinivas\.gemini\antigravity-ide\brain\13e2f96c-c457-4449-a00b-b078050b3d42\decision_tree_1780495195856.png" alt="Decision Tree Classification Diagram — Play Tennis Example" />
+                <div class="diagram-caption">🌳 Decision Tree — Play Tennis Classification Example</div>
+              </div>
+              <div class="diagram-wrap">
+                <img src="C:\Users\srinivas\.gemini\antigravity-ide\brain\13e2f96c-c457-4449-a00b-b078050b3d42\backpropagation_nn_1780495169555.png" alt="Backpropagation Neural Network Diagram" />
+                <div class="diagram-caption">🧠 Backpropagation Neural Network — Architecture & Weight Update</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /unit-3 -->
+
+      <!-- ══════════════════════════════════════════════════════ -->
+      <!--                       UNIT 4                          -->
+      <!-- ══════════════════════════════════════════════════════ -->
+      <div class="unit-section unit-4" id="unit-4">
+        <div class="unit-header">
+          <div class="unit-badge">U4</div>
+          <div>
+            <h2>Cluster Analysis</h2>
+            <div class="subtitle">K-Means · Hierarchical · Density-Based · Grid-Based · Outlier Analysis</div>
+          </div>
+        </div>
+
+        <div class="topics-grid">
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-amber)"></span>Cluster Analysis Definition</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-blue)"></span>K-Means Algorithm</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-purple)"></span>Hierarchical Methods</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-teal)"></span>DBSCAN</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-rose)"></span>Grid-Based Clustering</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-cyan)"></span>Model-Based Clustering</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-emerald)"></span>Outlier Analysis</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-indigo)"></span>High-Dimensional Clustering</div>
+        </div>
+
+        <!-- 2-MARK -->
+        <div class="section-divider"><span class="mark-label">2-Mark Questions</span></div>
+
+        <div class="question-card" id="q4-1">
+          <div class="q-header" onclick="toggleCard('q4-1')">
+            <span class="mark-badge mark-2">2 Marks</span>
+            <span class="q-title">Q1. Define Cluster Analysis. What are the types of data used in it?</span>
+            <div class="exam-badges"><span class="badge-pyq">PYQ</span></div>
+            <span class="q-toggle">▾</span>
+          </div>
+          <div class="answer">
+            <div class="answer-inner">
+              <h4>Cluster Analysis</h4>
+              <p><strong>Cluster Analysis</strong> (Clustering) is an <em>unsupervised</em> learning technique that groups a set of objects such that objects in the same cluster are more similar to each other than to those in other clusters. No predefined class labels are required.</p>
+              <h4>Types of Data in Cluster Analysis</h4>
+              <ul>
+                <li><strong>Interval-scaled variables:</strong> Continuous attributes (height, weight, temperature). Use Euclidean/Manhattan distance.</li>
+                <li><strong>Binary variables:</strong> Symmetric (gender: M/F) or Asymmetric (disease: present/absent). Use Jaccard coefficient.</li>
+                <li><strong>Nominal (categorical) variables:</strong> Multiple states (color: red, blue, green). Use simple matching.</li>
+                <li><strong>Ordinal variables:</strong> Ordered categories (rankings). Convert to ranks.</li>
+                <li><strong>Mixed type variables:</strong> Combine multiple attribute types using weighted formulas.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="question-card" id="q4-2">
+          <div class="q-header" onclick="toggleCard('q4-2')">
+            <span class="mark-badge mark-2">2 Marks</span>
+            <span class="q-title">Q2. Define Neural Networks in the context of Data Mining.</span>
+            <div class="exam-badges"><span class="badge-pyq">PYQ</span></div>
+            <span class="q-toggle">▾</span>
+          </div>
+          <div class="answer">
+            <div class="answer-inner">
+              <h4>Neural Networks</h4>
+              <p>A <strong>Neural Network</strong> is a computational model inspired by the biological neural network of the human brain. It consists of interconnected nodes (neurons) organized in layers: Input Layer, one or more Hidden Layers, and Output Layer.</p>
+              <p>In data mining, neural networks are used for classification, prediction, and pattern recognition. They learn by adjusting connection weights through training (backpropagation). Key features:</p>
+              <ul>
+                <li>High tolerance to noisy data</li>
+                <li>Ability to classify patterns on which they have not been trained</li>
+                <li>Well-suited for continuous-valued inputs and outputs</li>
+                <li>Success on a wide range of tasks (image, speech, text)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-MARK -->
+        <div class="section-divider"><span class="mark-label">4-Mark Questions</span></div>
+
+        <div class="question-card" id="q4-3">
+          <div class="q-header" onclick="toggleCard('q4-3')">
+            <span class="mark-badge mark-4">4 Marks</span>
+            <span class="q-title">Q3. Explain Grid-Based Clustering Methods.</span>
+            <div class="exam-badges"><span class="badge-pyq">PYQ</span></div>
+            <span class="q-toggle">▾</span>
+          </div>
+          <div class="answer">
+            <div class="answer-inner">
+              <h4>Grid-Based Clustering</h4>
+              <p>Grid-based methods divide the data space into a finite number of cells forming a <strong>grid structure</strong>. Clustering is then performed on the grid rather than on individual data points. This makes them fast and independent of the number of data objects.</p>
+              <h4>Key Characteristics</h4>
+              <ul>
+                <li><strong>Fast processing time:</strong> O(N) where N is the number of cells, independent of data objects.</li>
+                <li><strong>Quantization:</strong> Space is partitioned into cells; statistics (count, mean, std) are computed per cell.</li>
+                <li><strong>Density-based:</strong> Dense cells form clusters; sparse cells are noise.</li>
+              </ul>
+              <h4>Popular Algorithms</h4>
+              <ul>
+                <li><strong>STING (Statistical Information Grid):</strong> Hierarchical grid structure. Each cell at a high level contains cells at lower levels. Uses statistical information stored in each cell for query-independent cluster discovery.</li>
+                <li><strong>CLIQUE (Clustering in Quest):</strong> Combines grid-based and density-based approaches. Identifies dense units in subspaces of high-dimensional data. Uses Apriori-like approach for subspace search.</li>
+                <li><strong>WaveCluster:</strong> Uses wavelet transforms to summarize data in each dimension.</li>
+              </ul>
+              <div class="conclusion">Grid-based methods are efficient for large datasets but may have difficulty with clusters of irregular shapes in very high dimensions.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10-MARK -->
+        <div class="section-divider"><span class="mark-label">10-Mark Questions</span></div>
+
+        <div class="question-card" id="q4-4">
+          <div class="q-header" onclick="toggleCard('q4-4')">
+            <span class="mark-badge mark-10">10 Marks</span>
+            <span class="q-title">Q4. Explain Partitioning Methods of Clustering. Describe K-Means and K-Medoids algorithms with examples.</span>
+            <div class="exam-badges"><span class="badge-hy">High Yield</span></div>
+            <span class="q-toggle">▾</span>
+          </div>
+          <div class="answer">
+            <div class="answer-inner">
+              <h4>Partitioning Methods</h4>
+              <p>Given a dataset of N objects, partitioning methods divide the data into <strong>K non-overlapping partitions</strong> (clusters) such that each cluster contains at least one object. The algorithm iteratively relocates objects to optimize a criterion function.</p>
+              <h4>K-Means Algorithm</h4>
+              <div class="algo-step"><span class="step-num">1</span><div>Choose K — the number of clusters.</div></div>
+              <div class="algo-step"><span class="step-num">2</span><div>Randomly initialize K centroids (cluster centers).</div></div>
+              <div class="algo-step"><span class="step-num">3</span><div>Assign each data point to the nearest centroid (minimum Euclidean distance).</div></div>
+              <div class="algo-step"><span class="step-num">4</span><div>Recompute each centroid as the mean of all points assigned to it.</div></div>
+              <div class="algo-step"><span class="step-num">5</span><div>Repeat steps 3–4 until centroids do not change (convergence).</div></div>
+              <div class="formula-block">Objective: Minimize Within-Cluster Sum of Squares (WCSS)
+J = Σ_k Σ_{x_i ∈ C_k} ||x_i - μ_k||²
+
+Example: K=2, Points: {1,2,3,8,9,10}
+Init: μ₁=2, μ₂=9
+Iter 1: C₁={1,2,3}, C₂={8,9,10} → μ₁=2, μ₂=9 (converged!)</div>
+              <h4>K-Medoids (PAM — Partitioning Around Medoids)</h4>
+              <p>Instead of centroids (means), K-Medoids uses actual data points as cluster representatives (<em>medoids</em>). More robust to outliers than K-Means.</p>
+              <ul>
+                <li>Select K actual data points as initial medoids.</li>
+                <li>Assign each point to nearest medoid.</li>
+                <li>For each medoid m and each non-medoid point o, compute cost of swapping m with o.</li>
+                <li>Perform the swap if it reduces total dissimilarity.</li>
+                <li>Repeat until no improvement.</li>
+              </ul>
+              <h4>K-Means vs K-Medoids</h4>
+              <table class="comparison-table">
+                <thead><tr><th>Aspect</th><th>K-Means</th><th>K-Medoids</th></tr></thead>
+                <tbody>
+                  <tr><td>Center type</td><td>Mean (virtual point)</td><td>Actual data point (medoid)</td></tr>
+                  <tr><td>Outlier sensitivity</td><td>High (mean shifts)</td><td>Low (robust)</td></tr>
+                  <tr><td>Complexity</td><td>O(nKt)</td><td>O(K(n-K)²)</td></tr>
+                  <tr><td>Use case</td><td>Numeric data, no outliers</td><td>Noisy data, categorical</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="question-card" id="q4-5">
+          <div class="q-header" onclick="toggleCard('q4-5')">
+            <span class="mark-badge mark-10">10 Marks</span>
+            <span class="q-title">Q5. Explain DBSCAN (Density-Based Clustering) and Hierarchical Clustering Methods.</span>
+            <div class="exam-badges"><span class="badge-hy">High Yield</span></div>
+            <span class="q-toggle">▾</span>
+          </div>
+          <div class="answer">
+            <div class="answer-inner">
+              <h4>DBSCAN — Density-Based Spatial Clustering of Applications with Noise</h4>
+              <p>DBSCAN defines clusters as dense regions separated by sparse regions. It does not require specifying K in advance and can discover arbitrarily-shaped clusters.</p>
+              <h4>Key Terms</h4>
+              <ul>
+                <li><strong>ε (Epsilon):</strong> Radius of neighborhood.</li>
+                <li><strong>MinPts:</strong> Minimum points required to form a dense region.</li>
+                <li><strong>Core Point:</strong> A point with at least MinPts neighbors within ε.</li>
+                <li><strong>Border Point:</strong> Within ε of a core point but fewer than MinPts own neighbors.</li>
+                <li><strong>Noise Point (Outlier):</strong> Neither core nor border.</li>
+              </ul>
+              <div class="formula-block">Algorithm:
+1. For each unvisited point p:
+   - Mark p as visited
+   - Find all neighbors within ε
+   - If |neighbors| ≥ MinPts: p is a Core Point → expand cluster
+   - Else: p is Noise (temporarily)
+2. Expand cluster: add all density-reachable points
+3. Noise points that become border points are added to nearby clusters</div>
+              <h4>Hierarchical Clustering</h4>
+              <p>Creates a <strong>dendrogram</strong> (tree-like structure) showing the nested grouping of data objects at different levels of granularity.</p>
+              <ul>
+                <li><strong>Agglomerative (bottom-up):</strong> Start with each object as a cluster → repeatedly merge the two closest clusters until one cluster remains. (AGNES)</li>
+                <li><strong>Divisive (top-down):</strong> Start with all objects in one cluster → repeatedly split until each object is its own cluster. (DIANA)</li>
+              </ul>
+              <h4>Linkage Methods (for Agglomerative)</h4>
+              <ul>
+                <li><strong>Single Linkage:</strong> Distance = min distance between any two points in each cluster (can cause chaining).</li>
+                <li><strong>Complete Linkage:</strong> Distance = max distance (produces compact clusters).</li>
+                <li><strong>Average Linkage:</strong> Distance = average of all pairwise distances (balanced).</li>
+                <li><strong>Ward's Method:</strong> Minimize increase in total within-cluster variance.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div><!-- /unit-4 -->
+
+      <!-- ══════════════════════════════════════════════════════ -->
+      <!--                       UNIT 5                          -->
+      <!-- ══════════════════════════════════════════════════════ -->
+      <div class="unit-section unit-5" id="unit-5">
+        <div class="unit-header">
+          <div class="unit-badge">U5</div>
+          <div>
+            <h2>Mining Object, Spatial, Multimedia, Text &amp; Web Data</h2>
+            <div class="subtitle">Spatial Mining · Text Mining · Web Mining · Multimedia Mining</div>
+          </div>
+        </div>
+
+        <div class="topics-grid">
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-rose)"></span>Spatial Data Mining</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-blue)"></span>Multimedia Mining</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-amber)"></span>Text Mining &amp; IR</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-purple)"></span>Web Content Mining</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-teal)"></span>Web Structure Mining</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-cyan)"></span>Web Usage Mining</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-emerald)"></span>Complex Object Mining</div>
+          <div class="topic-chip"><span class="dot" style="background:var(--accent-indigo)"></span>OLAP on Complex Data</div>
+        </div>
+
+        <!-- 4-MARK -->
+        <div class="section-divider"><span class="mark-label">4-Mark Questions</span></div>
+
+        <div class="question-card" id="q5-1">
+          <div class="q-header" onclick="toggleCard('q5-1')">
+            <span class="mark-badge mark-4">4 Marks</span>
+            <span class="q-title">Q1. What is Spatial Data Mining? What are its challenges and tasks?</span>
+            <div class="exam-badges"><span class="badge-hy">High Yield</span></div>
+            <span class="q-toggle">▾</span>
+          </div>
+          <div class="answer">
+            <div class="answer-inner">
+              <h4>Spatial Data Mining</h4>
+              <p><strong>Spatial Data Mining</strong> is the process of discovering interesting, implicit, and non-trivial knowledge from large spatial datasets (geographic, astronomical, environmental data). It involves extracting patterns from geographic information systems (GIS).</p>
+              <h4>Spatial Mining Tasks</h4>
+              <ul>
+                <li><strong>Spatial Classification:</strong> Classify spatial objects (e.g., land use classification).</li>
+                <li><strong>Spatial Association Rules:</strong> Find relationships between spatial objects. E.g., "Areas near rivers tend to have high humidity."</li>
+                <li><strong>Spatial Clustering:</strong> Group spatially close objects (e.g., earthquake epicenter clustering).</li>
+                <li><strong>Spatial Characterization:</strong> Describe features of a class of spatial objects.</li>
+                <li><strong>Spatial Trend Analysis:</strong> Detect changes in spatial data over time or distance.</li>
+              </ul>
+              <h4>Challenges</h4>
+              <ul>
+                <li>Spatial autocorrelation — nearby objects tend to be similar.</li>
+                <li>Complex spatial data types (points, lines, polygons, rasters).</li>
+                <li>High dimensionality of feature space.</li>
+                <li>Efficient spatial join and indexing (R-trees, quad-trees).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="question-card" id="q5-2">
+          <div class="q-header" onclick="toggleCard('q5-2')">
+            <span class="mark-badge mark-4">4 Marks</span>
+            <span class="q-title">Q2. Explain Text Mining and its major tasks.</span>
+            <div class="exam-badges"><span class="badge-hy">High Yield</span></div>
+            <span class="q-toggle">▾</span>
+          </div>
+          <div class="answer">
+            <div class="answer-inner">
+              <h4>Text Mining</h4>
+              <p><strong>Text Mining</strong> (Text Data Mining or Knowledge Discovery in Text) is the process of extracting high-quality, structured information from unstructured or semi-structured text data. It bridges Natural Language Processing (NLP) and data mining.</p>
+              <h4>Text Mining Pipeline</h4>
+              <div class="algo-step"><span class="step-num">1</span><div><strong>Text Pre-processing:</strong> Tokenization, stop-word removal, stemming/lemmatization, case normalization.</div></div>
+              <div class="algo-step"><span class="step-num">2</span><div><strong>Feature Extraction:</strong> Convert text to numeric features (Bag of Words, TF-IDF, word embeddings like Word2Vec).</div></div>
+              <div class="algo-step"><span class="step-num">3</span><div><strong>Text Mining Tasks:</strong> Classification (spam detection), Clustering (topic grouping), Summarization, Sentiment Analysis, Named Entity Recognition.</div></div>
+              <div class="algo-step"><span class="step-num">4</span><div><strong>Knowledge Representation:</strong> Present discovered patterns as rules, hierarchies, or associations.</div></div>
+              <div class="formula-block">TF-IDF (Term Frequency — Inverse Document Frequency):
+TF(t, d)  = count of term t in document d / total terms in d
+IDF(t, D) = log(N / df(t)) where N=total docs, df=docs containing t
+TF-IDF(t,d,D) = TF(t,d) × IDF(t,D)
+— High value = term is frequent in document but rare across corpus</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10-MARK -->
+        <div class="section-divider"><span class="mark-label">10-Mark Questions</span></div>
+
+        <div class="question-card" id="q5-3">
+          <div class="q-header" onclick="toggleCard('q5-3')">
+            <span class="mark-badge mark-10">10 Marks</span>
+            <span class="q-title">Q3. Explain Web Mining — Web Content Mining, Web Structure Mining, and Web Usage Mining with examples.</span>
+            <div class="exam-badges"><span class="badge-hy">High Yield</span></div>
+            <span class="q-toggle">▾</span>
+          </div>
+          <div class="answer">
+            <div class="answer-inner">
+              <h4>Web Mining Overview</h4>
+              <p>Web Mining is the application of data mining techniques to extract useful patterns and knowledge from the World Wide Web. It encompasses three main categories:</p>
+              <h4>1. Web Content Mining</h4>
+              <p>Mining the actual content of web pages (text, images, audio, video, structured data).</p>
+              <ul>
+                <li><strong>Tasks:</strong> Information extraction, text classification, web page clustering, web document summarization.</li>
+                <li><strong>Techniques:</strong> IR models (Vector Space, Boolean), NLP, wrapper induction for structured web data.</li>
+                <li><strong>Example:</strong> News aggregators that automatically categorize articles by topic.</li>
+              </ul>
+              <h4>2. Web Structure Mining</h4>
+              <p>Mining the hyperlink structure of the web to discover relationships between pages and determine page authority/importance.</p>
+              <ul>
+                <li><strong>PageRank (Google):</strong> Assigns importance to a page based on the number and quality of pages linking to it.
+                  <div class="formula-block">PR(A) = (1-d)/N + d × Σ PR(T_i)/C(T_i)
+d = damping factor (0.85), N = total pages, C(T) = out-links of T</div>
+                </li>
+                <li><strong>HITS Algorithm (Kleinberg):</strong> Identifies <em>Hub</em> pages (link to many authorities) and <em>Authority</em> pages (linked to by many hubs).</li>
+                <li><strong>Example:</strong> Web search ranking, detecting web spam, community discovery in social networks.</li>
+              </ul>
+              <h4>3. Web Usage Mining</h4>
+              <p>Mining web server access logs and clickstream data to understand user behavior and navigation patterns.</p>
+              <ul>
+                <li><strong>Data Sources:</strong> Server logs, browser history, cookies, user registration forms, sessions.</li>
+                <li><strong>Tasks:</strong> Session identification, user clustering, recommendation systems, path analysis.</li>
+                <li><strong>Example:</strong> Amazon's "Customers who bought this also bought..." recommendations are based on web usage mining of purchase patterns.</li>
+              </ul>
+              <h4>Comparison Table</h4>
+              <table class="comparison-table">
+                <thead><tr><th>Type</th><th>Data Source</th><th>Goal</th><th>Example</th></tr></thead>
+                <tbody>
+                  <tr><td>Content Mining</td><td>Web page content</td><td>Information extraction</td><td>News classification</td></tr>
+                  <tr><td>Structure Mining</td><td>Hyperlinks</td><td>Page importance ranking</td><td>Google PageRank</td></tr>
+                  <tr><td>Usage Mining</td><td>Server logs</td><td>User behavior analysis</td><td>Recommendation systems</td></tr>
+                </tbody>
+              </table>
+              <div class="conclusion">Web Mining transforms the vast, unstructured web into actionable intelligence — powering search engines, personalized recommendations, targeted advertising, and social network analysis.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="question-card" id="q5-4">
+          <div class="q-header" onclick="toggleCard('q5-4')">
+            <span class="mark-badge mark-10">10 Marks</span>
+            <span class="q-title">Q4. Explain Multimedia Data Mining. What are its tasks and challenges?</span>
+            <div class="exam-badges"><span class="badge-hy">High Yield</span></div>
+            <span class="q-toggle">▾</span>
+          </div>
+          <div class="answer">
+            <div class="answer-inner">
+              <h4>Multimedia Data Mining</h4>
+              <p>Multimedia Data Mining discovers interesting patterns from multimedia repositories containing image, audio, video, graphics, and other rich media data. It combines data mining with media analysis and retrieval.</p>
+              <h4>Mining Tasks</h4>
+              <ul>
+                <li><strong>Multimedia Retrieval:</strong> Content-based image retrieval (CBIR) using visual features (color histograms, texture, shape).</li>
+                <li><strong>Multimedia Classification:</strong> Classify images/videos into categories (e.g., medical image diagnosis — tumor vs. healthy tissue).</li>
+                <li><strong>Multimedia Clustering:</strong> Group similar images/videos (e.g., organizing photo libraries).</li>
+                <li><strong>Multimedia Association Mining:</strong> Find associations across media types (e.g., images frequently co-appearing with certain text in news).</li>
+                <li><strong>Multimedia Summarization:</strong> Extract key frames from video, generate image summaries.</li>
+              </ul>
+              <h4>Feature Extraction for Multimedia</h4>
+              <ul>
+                <li><strong>Images:</strong> Color (RGB histogram, color moments), Texture (Gabor filters, LBP), Shape (edge detection, Fourier descriptors).</li>
+                <li><strong>Audio:</strong> Mel-frequency cepstral coefficients (MFCCs), pitch, tempo, spectral features.</li>
+                <li><strong>Video:</strong> Temporal features, scene detection, motion vectors, audio-visual synchrony.</li>
+              </ul>
+              <h4>Challenges</h4>
+              <ul>
+                <li><strong>Semantic Gap:</strong> Bridging the gap between low-level visual features and high-level semantic meaning.</li>
+                <li><strong>High Dimensionality:</strong> Multimedia feature vectors are extremely large.</li>
+                <li><strong>Heterogeneity:</strong> Different media types require different processing pipelines.</li>
+                <li><strong>Volume:</strong> Massive data sizes (4K video, high-res images).</li>
+                <li><strong>Real-time Requirements:</strong> Many applications need near-instant responses.</li>
+              </ul>
+              <div class="conclusion">Multimedia mining powers face recognition, content-aware video recommendation, medical imaging AI, surveillance analytics, and creative search engines like Google Lens.</div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /unit-5 -->
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+
+  <!-- ============ JAVASCRIPT ============ -->
+  <script>
+    (function () {
+      'use strict';
+
+      const navItems = document.querySelectorAll('.nav-item');
+      const unitSections = document.querySelectorAll('.unit-section');
+      const topbarTitle = document.getElementById('topbarTitle');
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      const hamburger = document.getElementById('hamburger');
+
+      const unitMeta = {
+        '1': { label: 'Data Warehousing & Business Analysis', accent: '#3b82f6' },
+        '2': { label: 'Data Mining, Pre-processing & Association', accent: '#8b5cf6' },
+        '3': { label: 'Classification & Prediction', accent: '#14b8a6' },
+        '4': { label: 'Cluster Analysis', accent: '#f59e0b' },
+        '5': { label: 'Mining Complex Data', accent: '#f43f5e' }
+      };
+
+      let readSet = new Set();
+      const progressPill = document.getElementById('progressPill');
+
+      function countTotalCards() {
+        return document.querySelectorAll('.question-card').length;
+      }
+
+      function updateProgress() {
+        progressPill.textContent = readSet.size + ' / ' + countTotalCards() + ' read';
+      }
+
+      function switchUnit(unitNum) {
+        navItems.forEach(n => n.classList.remove('active'));
+        unitSections.forEach(s => s.classList.remove('active'));
+        const target = document.getElementById('unit-' + unitNum);
+        if (target) target.classList.add('active');
+        navItems.forEach(n => { if (n.dataset.unit === unitNum) n.classList.add('active'); });
+        const meta = unitMeta[unitNum];
+        topbarTitle.innerHTML = `<span>Unit ${unitNum}</span><span class="breadcrumb">/ ${meta.label}</span>`;
+        closeSidebar();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      navItems.forEach(item => {
+        item.addEventListener('click', () => switchUnit(item.dataset.unit));
+      });
+
+      function openSidebar() { sidebar.classList.add('open'); overlay.classList.add('show'); }
+      function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('show'); }
+      hamburger.addEventListener('click', openSidebar);
+      overlay.addEventListener('click', closeSidebar);
+
+      window.toggleCard = function (id) {
+        const card = document.getElementById(id);
+        if (!card) return;
+        card.classList.toggle('open');
+        if (card.classList.contains('open')) {
+          readSet.add(id);
+          updateProgress();
+        }
+      };
+
+      // Search
+      const searchBox = document.getElementById('searchBox');
+      searchBox.addEventListener('input', function () {
+        const q = this.value.toLowerCase().trim();
+        document.querySelectorAll('.question-card').forEach(card => {
+          const text = card.textContent.toLowerCase();
+          card.style.display = (!q || text.includes(q)) ? '' : 'none';
+        });
+      });
+
+      // Keyboard: 1-5 switches units
+      document.addEventListener('keydown', function (e) {
+        if (e.target.tagName === 'INPUT') return;
+        const num = parseInt(e.key);
+        if (num >= 1 && num <= 5) switchUnit(String(num));
+      });
+
+      // Init progress
+      updateProgress();
+
+    })();
+  </script>
+</body>
+
+</html>
